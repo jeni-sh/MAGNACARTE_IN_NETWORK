@@ -5,7 +5,7 @@ import zipfile
 import ijson
 from openpyxl import Workbook
 
-ZIP_PATH = "MagnaCarePPO_In-Network.zip"
+ZIP_PATH = "MagnaCarePPO_In-Network.zip"#inpuit file
 CSV_PATH = "output.csv"
 EXCEL_PATH = "output.xlsx"
 MAX_ROWS = 1_048_575  # data rows per Excel sheet
@@ -24,11 +24,11 @@ COLUMNS = {
     "expiration_date": "Expiration Date",
 }
 
-
+#turns list into text with comma separated values
 def join(values):
     return "|".join(map(str, values or []))
 
-
+#converts zip file to csv file
 def zip_to_csv():
     count = 0
     with zipfile.ZipFile(ZIP_PATH) as z, \
@@ -53,7 +53,7 @@ def zip_to_csv():
                             count += 1
     print(f"Created {CSV_PATH} with {count} rows")
 
-
+#convert csv file to excel file
 def csv_to_excel():
     book = Workbook(write_only=True)
     sheet, rows = None, 0
@@ -62,7 +62,7 @@ def csv_to_excel():
         for record in csv.DictReader(f):
             if sheet is None or rows == MAX_ROWS:
                 sheet = book.create_sheet(f"Data {len(book.worksheets) + 1}")
-                sheet.append(headers)
+                sheet.append(headers)#add headings
                 rows = 0
             if record["negotiated_rate"]:
                 record["negotiated_rate"] = float(record["negotiated_rate"])
@@ -73,7 +73,7 @@ def csv_to_excel():
     book.save(EXCEL_PATH)
     print(f"Created {EXCEL_PATH}")
 
-
+#start of the program
 if __name__ == "__main__":
     zip_to_csv()
     csv_to_excel()
