@@ -19,7 +19,7 @@ def flatten(data, skip=None, prefix=""):
     """Turn nested data into {column: value}. 'tin': {'value': x} -> 'tin.value'."""
     row = {}
     for key, value in data.items():
-        if key == skip:                      # handled at the next level
+        if key == skip:                    
             continue
         name = prefix + key
         if isinstance(value, dict):
@@ -61,18 +61,18 @@ def title(field):
 
 
 def write_sheets(book, name, make_rows):
-    # Pass 1: collect every field name found in the data
+    # collect every field name found in the data
     columns = {}                             # a dict keeps the order
     for row in make_rows():
         columns.update(dict.fromkeys(row))
     columns = list(columns)
     print(f"{name} columns: {columns}")
 
-    # Pass 2: write the data under those names
+    # write the data under those names
     bold = book.add_format({"bold": True})
     number, count, total = 0, MAX_ROWS, 0
     for row in make_rows():
-        if count == MAX_ROWS:                # start a new sheet
+        if count == MAX_ROWS:      # start a new sheet
             number += 1
             count = 0
             sheet = book.add_worksheet(f"{name} {number}")
